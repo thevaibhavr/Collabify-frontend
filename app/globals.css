@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Fixed radial gradient syntax to be on single line */
+  --background: radial-gradient(
+    circle farthest-corner at -5.6% -6.8%,
+    rgba(103, 49, 145, 1) 37.3%,
+    rgba(50, 0, 129, 1) 73.5%
+  );
+  /* Updated foreground to off-white instead of pure white */
+  --foreground: #f8f8f8;
+  /* Updated card backgrounds to use off-white with transparency */
+  --card: rgba(248, 248, 248, 0.1);
+  --card-foreground: #f8f8f8;
+  --popover: rgba(248, 248, 248, 0.95);
+  --popover-foreground: #374151;
+  /* Updated primary color to use the specified brand color */
+  --primary: rgba(187, 150, 246, 1);
+  --primary-foreground: #f8f8f8;
+  --secondary: #f359d2;
+  --secondary-foreground: #f8f8f8;
+  /* Updated muted colors to use off-white */
+  --muted: rgba(248, 248, 248, 0.1);
+  --muted-foreground: #e5e7eb;
+  --accent: rgba(187, 150, 246, 1);
+  --accent-foreground: #f8f8f8;
+  --destructive: #e53e3e;
+  --destructive-foreground: #f8f8f8;
+  /* Updated border to use off-white transparency */
+  --border: rgba(248, 248, 248, 0.2);
+  /* Updated input background to use off-white for better visibility */
+  --input: rgba(248, 248, 248, 0.9);
+  --input-foreground: #1f2937;
+  --ring: rgba(187, 150, 246, 0.5);
+  --chart-1: rgba(187, 150, 246, 1);
+  --chart-2: #6b41bf;
+  --chart-3: #f359d2;
+  --chart-4: #ffc2c3;
+  --chart-5: #0e1938;
+  --radius: 0.75rem;
+  /* Updated sidebar colors to use off-white */
+  --sidebar: rgba(248, 248, 248, 0.1);
+  --sidebar-foreground: #f8f8f8;
+  --sidebar-primary: rgba(187, 150, 246, 1);
+  --sidebar-primary-foreground: #f8f8f8;
+  --sidebar-accent: #f359d2;
+  --sidebar-accent-foreground: #f8f8f8;
+  --sidebar-border: rgba(248, 248, 248, 0.2);
+  --sidebar-ring: rgba(187, 150, 246, 0.5);
+}
+
+.dark {
+  /* Fixed dark mode to use darker version of the radial gradient */
+  --background: radial-gradient(
+    circle farthest-corner at -5.6% -6.8%,
+    rgba(83, 39, 125, 1) 37.3%,
+    rgba(30, 0, 89, 1) 73.5%
+  );
+  --foreground: #f8f8f8;
+  --card: rgba(248, 248, 248, 0.1);
+  --card-foreground: #f8f8f8;
+  --popover: rgba(0, 0, 0, 0.8);
+  --popover-foreground: #f8f8f8;
+  --primary: rgba(187, 150, 246, 1);
+  --primary-foreground: #1f2937;
+  --secondary: #b8359c;
+  --secondary-foreground: #f8f8f8;
+  --muted: rgba(248, 248, 248, 0.1);
+  --muted-foreground: #d1d5db;
+  --accent: rgba(187, 150, 246, 1);
+  --accent-foreground: #1f2937;
+  --destructive: #f87171;
+  --destructive-foreground: #f8f8f8;
+  --border: rgba(248, 248, 248, 0.2);
+  --input: rgba(248, 248, 248, 0.9);
+  --input-foreground: #1f2937;
+  --ring: rgba(187, 150, 246, 0.5);
+  --chart-1: rgba(187, 150, 246, 1);
+  --chart-2: #4a2c7a;
+  --chart-3: #b8359c;
+  --chart-4: #e6a8a8;
+  --chart-5: #0a0f2a;
+  --sidebar: rgba(0, 0, 0, 0.8);
+  --sidebar-foreground: #f8f8f8;
+  --sidebar-primary: rgba(187, 150, 246, 1);
+  --sidebar-primary-foreground: #1f2937;
+  --sidebar-accent: #b8359c;
+  --sidebar-accent-foreground: #f8f8f8;
+  --sidebar-border: rgba(248, 248, 248, 0.2);
+  --sidebar-ring: rgba(187, 150, 246, 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-foreground: var(--input-foreground);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Updated font variables to use Inter for professional, modern typography */
+  --font-heading: var(--font-inter);
+  --font-body: var(--font-inter);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+    /* Added smooth scrolling and better text rendering */
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Updated heading styles for modern, clean typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading, ui-sans-serif, system-ui, sans-serif);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* Improved input styling for better visibility */
+  input,
+  textarea,
+  select {
+    background: var(--input) !important;
+    color: var(--input-foreground) !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(31, 41, 55, 0.6) !important;
+  }
+}
+
+/* Updated gradient background utility to use new radial gradient */
+.gradient-bg {
+  background: radial-gradient(
+    circle farthest-corner at -5.6% -6.8%,
+    rgba(103, 49, 145, 1) 37.3%,
+    rgba(50, 0, 129, 1) 73.5%
+  );
+}
+
+/* Enhanced glass morphism effect with off-white transparency */
+.glass-card {
+  background: rgba(248, 248, 248, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(248, 248, 248, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Added utility classes for consistent spacing and effects */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+/* Added more animation utilities for enhanced user experience */
+.animate-bounce-in {
+  animation: bounceIn 0.8s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
